@@ -18,7 +18,7 @@ body {
     font-family: 'Dancing Script', cursive;
 }
 
-/* ---------------- VALENTINE BOX ---------------- */
+/* Valentine box */
 #valentineBox {
     background: #fff;
     padding: 40px;
@@ -44,7 +44,7 @@ button {
     font-size: 20px;
 }
 
-/* ---------------- HEARTS ---------------- */
+/* Hearts */
 .heart {
     position: fixed;
     bottom: -20px;
@@ -58,7 +58,7 @@ button {
     }
 }
 
-/* ---------------- ENVELOPE ---------------- */
+/* Envelope */
 #envelopeSection { display: none; }
 
 .envelope {
@@ -114,7 +114,7 @@ button {
     box-shadow: inset 0 0 14px rgba(0,0,0,0.5);
 }
 
-/* ---------------- LETTER ---------------- */
+/* Letter */
 .letter {
     position: absolute;
     top: 260px;
@@ -158,7 +158,7 @@ button {
 
 <body>
 
-<!-- 🎵 MUSIC (LOCAL FILE) -->
+<!-- MUSIC -->
 <audio id="bgm" loop>
     <source src="music.mp3" type="audio/mpeg">
 </audio>
@@ -199,6 +199,17 @@ button {
 </div>
 
 <script>
+/* 🔐 PASSWORD PROTECTION */
+const correctPassword = "nandita"; // CHANGE if you want
+const userPassword = prompt("Enter the password 💌");
+
+if (userPassword !== correctPassword) {
+    alert("Wrong password ❌");
+    document.body.innerHTML = "";
+    throw new Error("Access denied");
+}
+
+/* BUTTONS */
 function noClicked() {
     document.getElementById("msg").innerText =
         "THAT’S NOT GOOD NANDITAAAA 😤";
@@ -240,4 +251,3 @@ function openEnvelope() {
 
 </body>
 </html>
-

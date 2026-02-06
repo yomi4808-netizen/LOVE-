@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #f6dcc4, #e2b48c);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Dancing Script', cursive;
+}
+
+/* ---------------- VALENTINE BOX ---------------- */
+#valentineBox {
+    background: #fff;
+    padding: 40px;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 25px 45px rgba(0,0,0,0.35);
+}
+
+button {
+    padding: 14px 32px;
+    margin: 12px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.yes { background: #7b1e1e; color: white; }
+.no { background: #ddd; }
+
+#msg {
+    margin-top: 15px;
+    font-size: 20px;
+}
+
+/* ---------------- HEARTS ---------------- */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 28px;
+    animation: float 4s linear forwards;
+}
+@keyframes float {
+    to {
+        transform: translateY(-100vh) scale(1.6);
+        opacity: 0;
+    }
+}
+
+/* ---------------- ENVELOPE ---------------- */
+#envelopeSection { display: none; }
+
+.envelope {
+    width: 500px;
+    height: 340px;
+    background: linear-gradient(#fdf1dc, #f0d4ad);
+    border-radius: 18px;
+    position: relative;
+    cursor: pointer;
+    border: 2px solid #c7a87c;
+    box-shadow:
+        inset 0 0 25px rgba(0,0,0,0.2),
+        0 35px 65px rgba(0,0,0,0.45);
+}
+
+.names {
+    position: absolute;
+    top: 18px;
+    width: 100%;
+    text-align: center;
+    font-size: 34px;
+    color: #6b1d1d;
+}
+
+.flap {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 170px;
+    background: linear-gradient(#ead0ab, #ddb98b);
+    clip-path: polygon(0 0, 50% 75%, 100% 0);
+    transform-origin: top;
+    transition: 1s ease;
+    z-index: 3;
+}
+
+.seal {
+    width: 74px;
+    height: 74px;
+    background: radial-gradient(circle, #8b1e1e, #4f0d0d);
+    border-radius: 50%;
+    position: absolute;
+    top: 145px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    font-size: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 4;
+    transition: 0.6s;
+    box-shadow: inset 0 0 14px rgba(0,0,0,0.5);
+}
+
+/* ---------------- LETTER ---------------- */
+.letter {
+    position: absolute;
+    top: 260px;
+    left: 30px;
+    width: 440px;
+    height: 320px;
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            #fdf6e3,
+            #fdf6e3 28px,
+            #f0e1c4 29px
+        );
+    border-radius: 14px;
+    padding: 26px;
+    display: none;
+    overflow-y: auto;
+    box-shadow: inset 0 0 18px rgba(0,0,0,0.25);
+    animation: slideUp 1.6s forwards;
+}
+
+@keyframes slideUp {
+    from { top: 260px; opacity: 0; }
+    to { top: 60px; opacity: 1; }
+}
+
+.line {
+    font-size: 22px;
+    color: #3b2f2f;
+    opacity: 0;
+    animation: ink 1s forwards;
+    margin-bottom: 6px;
+}
+
+@keyframes ink {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC (LOCAL FILE) -->
+<audio id="bgm" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="wax">
+    <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_2eab4b8b12.mp3">
+</audio>
+
+<!-- VALENTINE -->
+<div id="valentineBox">
+    <h2>Will you be my Valentine? 🌹</h2>
+    <button class="yes" onclick="yesClicked()">Yes 💖</button>
+    <button class="no" onclick="noClicked()">No 🙈</button>
+    <p id="msg"></p>
+</div>
+
+<!-- ENVELOPE -->
+<div id="envelopeSection">
+    <div class="envelope" onclick="openEnvelope()">
+        <div class="names">Yadnesh ♡ Nandita</div>
+        <div class="flap" id="flap"></div>
+        <div class="seal" id="seal">❤</div>
+
+        <div class="letter" id="letter">
+            <div class="line" style="animation-delay:0s">I knew you wouldn’t say no, because I know you love me.</div>
+            <div class="line" style="animation-delay:1s">I remember when we were just friends in 9th,</div>
+            <div class="line" style="animation-delay:2s">a day before Valentine’s Day we were talking,</div>
+            <div class="line" style="animation-delay:3s">and I asked you about your plans and all,</div>
+            <div class="line" style="animation-delay:4s">ky kasa kay vaigre,</div>
+            <div class="line" style="animation-delay:5s">dreaming that one day we would celebrate Valentine’s Day together.</div>
+            <div class="line" style="animation-delay:6s">You’re my favourite girl,</div>
+            <div class="line" style="animation-delay:7s">and will ALWAYS be my fav.</div>
+            <div class="line" style="animation-delay:8s">Thank you for being there with me,</div>
+            <div class="line" style="animation-delay:9s">making my days better.</div>
+            <div class="line" style="animation-delay:10s">I LOVE YOU ❤️</div>
+        </div>
+    </div>
+</div>
+
+<script>
+function noClicked() {
+    document.getElementById("msg").innerText =
+        "THAT’S NOT GOOD NANDITAAAA 😤";
+}
+
+function yesClicked() {
+    document.getElementById("msg").innerText =
+        "That’s my baby girrrlll 💕🥹";
+
+    const bgm = document.getElementById("bgm");
+    bgm.currentTime = 0;
+    bgm.volume = 0.5;
+    bgm.play();
+
+    for (let i = 0; i < 40; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+    }
+
+    setTimeout(() => {
+        document.getElementById("valentineBox").style.display = "none";
+        document.getElementById("envelopeSection").style.display = "block";
+    }, 2000);
+}
+
+function openEnvelope() {
+    document.getElementById("wax").play();
+    document.getElementById("seal").style.transform = "scale(0)";
+    document.getElementById("flap").style.transform = "rotateX(180deg)";
+    setTimeout(() => {
+        document.getElementById("letter").style.display = "block";
+    }, 900);
+}
+</script>
+
+</body>
+</html>
+
